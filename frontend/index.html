@@ -1,0 +1,124 @@
+<div class="gi" data-ui="root">
+  <header class="top">
+    <div class="brand">
+      <h1>Gempa Bumi Indonesia</h1>
+      <span class="src">BMKG · USGS</span>
+    </div>
+    <div class="status" role="status" aria-live="polite">
+      <span class="dot" data-ui="status-dot" data-state="muat"></span>
+      <span data-ui="status-text">Memuat data gempa</span>
+    </div>
+    <button type="button" class="btn" data-act="muat-ulang">Muat ulang</button>
+  </header>
+
+  <div class="body">
+    <aside class="rail" aria-label="Gempa terbaru, filter, dan daftar gempa">
+      <section class="card" data-ui="card" aria-live="polite"></section>
+
+      <section class="filters" data-ui="filters" aria-label="Filter katalog">
+        <div class="frow">
+          <span class="flabel" id="lbl-periode">Periode</span>
+          <div class="seg" role="group" aria-labelledby="lbl-periode" data-ui="periode">
+            <button type="button" data-v="1">24 jam</button>
+            <button type="button" data-v="7">7 hari</button>
+            <button type="button" data-v="30">30 hari</button>
+            <button type="button" data-v="365">1 tahun</button>
+          </div>
+        </div>
+        <div class="frow">
+          <label class="flabel" for="f-mag">Magnitudo minimum <output data-ui="mag-out">4,0</output></label>
+          <input id="f-mag" type="range" min="2.5" max="7" step="0.1" value="4" data-ui="mag">
+        </div>
+        <div class="frow">
+          <span class="flabel" id="lbl-kedalaman">Kedalaman</span>
+          <div class="seg" role="group" aria-labelledby="lbl-kedalaman" data-ui="kelas">
+            <button type="button" data-v="0"><i class="sw k0"></i>Dangkal</button>
+            <button type="button" data-v="1"><i class="sw k1"></i>Menengah</button>
+            <button type="button" data-v="2"><i class="sw k2"></i>Dalam</button>
+          </div>
+        </div>
+        <div class="frow two">
+          <div>
+            <label class="flabel" for="f-pulau">Wilayah</label>
+            <select id="f-pulau" data-ui="pulau"></select>
+          </div>
+          <div>
+            <label class="flabel" for="f-cari">Cari lokasi</label>
+            <input id="f-cari" type="search" placeholder="mis. Banda, Maluku" data-ui="cari" autocomplete="off">
+          </div>
+        </div>
+        <p class="fnote" data-ui="fnote" hidden></p>
+      </section>
+
+      <div class="listhead">
+        <div class="seg small" role="group" aria-label="Sumber daftar" data-ui="sumber">
+          <button type="button" data-v="katalog">Katalog</button>
+          <button type="button" data-v="terkini">BMKG M 5+</button>
+          <button type="button" data-v="dirasakan">Dirasakan</button>
+        </div>
+        <div class="lmeta">
+          <span data-ui="jumlah"></span>
+          <button type="button" class="linkbtn" data-act="urut" data-ui="urut">Urut: terbaru</button>
+        </div>
+      </div>
+      <ol class="list" data-ui="list" aria-label="Daftar gempa"></ol>
+    </aside>
+
+    <main class="stage">
+      <div class="mapwrap">
+        <div class="map" data-ui="map" aria-label="Peta interaktif episenter gempa" tabindex="0"></div>
+
+        <div class="kpis" data-ui="kpis" aria-label="Ringkasan filter aktif"></div>
+
+        <button type="button" class="btn ghost layers-toggle" data-act="lapisan" aria-expanded="false" aria-controls="panel-lapisan">Lapisan</button>
+        <fieldset class="layers" id="panel-lapisan" data-ui="layers">
+          <legend>Lapisan peta</legend>
+          <label><input type="checkbox" data-layer="lempeng" checked> Batas lempeng</label>
+          <label><input type="checkbox" data-layer="provinsi"> Batas provinsi</label>
+          <label><input type="checkbox" data-layer="kepadatan"> Kepadatan gempa</label>
+          <label><input type="checkbox" data-layer="kota"> Kota</label>
+          <label><input type="checkbox" data-layer="detail"> Peta detail <small>(butuh internet)</small></label>
+        </fieldset>
+
+        <div class="legend" aria-label="Keterangan peta">
+          <span><i class="sw k0"></i>Dangkal &lt;60 km</span>
+          <span><i class="sw k1"></i>Menengah 60 sampai 300 km</span>
+          <span><i class="sw k2"></i>Dalam &gt;300 km</span>
+          <span class="sizes" aria-hidden="true"><i style="--r:3.2px"></i><i style="--r:5.3px"></i><i style="--r:8.1px"></i></span><span>M 4, 5, 6</span>
+          <span><i class="sw ring"></i>24 jam terakhir</span>
+          <span><i class="pl"></i>Batas lempeng</span>
+        </div>
+
+        <div class="banner" data-ui="banner" hidden></div>
+        <div class="overlay-msg" data-ui="msg" hidden></div>
+
+        <div class="play" data-ui="play">
+          <button type="button" class="btn ghost" data-act="putar" aria-pressed="false">Putar ulang</button>
+          <input type="range" min="0" max="1000" value="1000" data-ui="play-range" aria-label="Posisi waktu putar ulang">
+          <span class="play-t" data-ui="play-t"></span>
+          <button type="button" class="linkbtn" data-act="putar-selesai" hidden>Selesai</button>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Analisis" data-ui="tabs">
+        <button type="button" role="tab" data-tab="ringkasan" aria-selected="true">Ringkasan</button>
+        <button type="button" role="tab" data-tab="penampang" aria-selected="false" tabindex="-1">Penampang kedalaman</button>
+        <button type="button" role="tab" data-tab="energi" aria-selected="false" tabindex="-1">Energi</button>
+        <button type="button" role="tab" data-tab="gr" aria-selected="false" tabindex="-1">Gutenberg-Richter</button>
+        <button type="button" role="tab" data-tab="kota" aria-selected="false" tabindex="-1">Kota terdekat</button>
+        <button type="button" role="tab" data-tab="data" aria-selected="false" tabindex="-1">Data</button>
+      </div>
+      <section class="panel" role="tabpanel" data-ui="panel"></section>
+    </main>
+  </div>
+
+  <div class="tip" data-ui="tip" hidden></div>
+
+  <dialog class="dlg" data-ui="dlg">
+    <form method="dialog" class="dlg-head">
+      <span data-ui="dlg-title">Peta guncangan BMKG</span>
+      <button type="submit" class="btn ghost" aria-label="Tutup peta guncangan">Tutup</button>
+    </form>
+    <img data-ui="dlg-img" alt="Peta guncangan (shakemap) BMKG untuk gempa terbaru" width="700" height="760">
+  </dialog>
+</div>
