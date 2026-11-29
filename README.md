@@ -74,13 +74,6 @@ pytest -q
 
 Untuk pengembangan tanpa internet, arahkan `GEMPA_SAMPLE_DIR` ke folder berisi `autogempa.json`, `gempaterkini.json`, `gempadirasakan.json`, dan `usgs.geojson`. Dashboard lalu menampilkan label "Mode data contoh".
 
-## Deploy gratis
-
-1. Push repo ini ke GitHub (repo harus Public untuk akun gratis).
-2. Buka https://share.streamlit.io, login dengan GitHub, pilih **Create app**.
-3. Pilih repo ini, branch `main`, file `app.py`, lalu **Deploy**.
-4. Salin link aplikasi ke bagian Demo di atas.
-
 ## Sumber data dan lisensi
 
 | Data | Sumber | Catatan |
