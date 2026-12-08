@@ -2,7 +2,7 @@
 
 ![tests](https://github.com/KieL0712/Dashboard-Gempa-Indonesia/actions/workflows/tests.yml/badge.svg)
 
-Peta interaktif gempa bumi di Indonesia dengan data BMKG dan USGS yang diperbarui otomatis tiap 5 menit, dilengkapi analisis seismologi: penampang kedalaman, energi, hukum Gutenberg-Richter, dan gempa susulan.
+Peta ini mengambil catatan gempa BMKG dan USGS setiap lima menit. Pilih gempa untuk melihat kedalaman dan perkiraan energinya, atau putar ulang peta untuk mengikuti urutan kejadian di sekitar episenter. Tab penampang memperlihatkan sebaran kedalaman, sedangkan tab Gutenberg–Richter membandingkan magnitudo dan frekuensi gempa.
 
 **Demo:** https://gempa-indonesia.streamlit.app
 
