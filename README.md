@@ -1,5 +1,19 @@
 # Dashboard Gempa Bumi Indonesia (Real-time)
 
+## Apa arti kenaikan satu magnitudo?
+
+Dasbor menggabungkan catatan BMKG dan USGS. Saya membandingkan perubahan estimasi energi dan radius pencarian kejadian di sekitar episenter saat magnitudo meningkat.
+
+![Kepekaan terhadap magnitudo](insights/figure.svg)
+
+[Studi interaktif](https://kiel0712.github.io/gempa.html?lang=id) · [Tabel hasil](insights/results.csv) · [Kode Python](insights/report.py)
+
+Saya menjalankan fungsi energi dan jarak pada dasbor dengan langkah 0,1 magnitudo. Grafik menampilkan M 5–9. CSV mencakup M 4–9,2 dan durasi jendela waktu.
+
+Angka ini adalah hasil perhitungan rumus. Jendela pencarian membantu menyaring kejadian, tetapi tidak membuktikan hubungan sebab akibat antargempa. Energi saja tidak mengukur kerusakan setempat.
+
+Jalankan `python insights/report.py` dari akar repositori untuk menghitung ulang tabel hasil. 
+
 ![tests](https://github.com/KieL0712/Dashboard-Gempa-Indonesia/actions/workflows/tests.yml/badge.svg)
 
 Peta ini mengambil catatan gempa BMKG dan USGS setiap lima menit. Pilih gempa untuk melihat kedalaman dan perkiraan energinya, atau putar ulang peta untuk mengikuti urutan kejadian di sekitar episenter. Tab penampang memperlihatkan sebaran kedalaman, sedangkan tab Gutenberg–Richter membandingkan magnitudo dan frekuensi gempa.

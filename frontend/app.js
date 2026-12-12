@@ -722,9 +722,15 @@ class GempaApp {
     const urut = [...d].sort((a, b) => a.t - b.t);
     const total = urut.reduce((a, e) => a + GL.energiJoule(e.m), 0);
     const top = [...d].sort((a, b) => b.m - a.m).slice(0, 5);
+    const largest = 100 * GL.energiJoule(top[0].m) / total;
+    const share = Math.min(100, 100 * top.reduce((s,e) => s + GL.energiJoule(e.m),0) / total);
+    const concentration = `<div aria-hidden="true" style="margin:12px 0 6px;height:8px;border-radius:6px;background:linear-gradient(to right,#ffc64a ${largest}%,#79c0ff ${largest}% ${share}%,#485161 ${share}%)"></div>
+      <strong style="color:#ffc64a">Terbesar ${GL.angka(largest,1)}%</strong>
+      ${top.length > 1 ? ` · <span style="color:#79c0ff">${top.length} terbesar ${GL.angka(share,1)}% termasuk yang pertama</span>` : ''}
+      dari estimasi energi pada filter ini.`;
     this.ui.panel.innerHTML = `<div class="cols" style="grid-template-columns:1.4fr 1fr">
       <figure><h3>Energi kumulatif yang dilepaskan<span>ton TNT</span></h3><div class="chart" data-c="en"></div>
-        <figcaption>log E = 1,5 M + 4,8 (joule). Satu kenaikan magnitudo melepas energi sekitar 32 kali lipat, sehingga beberapa gempa besar biasanya menyumbang sebagian besar total.</figcaption></figure>
+        <figcaption>log E = 1,5 M + 4,8 (joule). Kenaikan satu unit magnitudo setara dengan sekitar 32 kali energi. ${concentration}</figcaption></figure>
       <figure><h3>Penyumbang terbesar<span>bagian dari total</span></h3><ul class="rank">${top.map((e) => {
         const p = (100 * GL.energiJoule(e.m)) / total;
         return `<li><button type="button" data-id="${e.id}"><span><i class="sw" style="background:${WARNA_K[e.k]}"></i> <b>${m1(e.m)}</b></span><span>${esc(e.tempat || rapikanBMKG(e.wilayah))}<br><small class="muted">${fmtWaktu(e.t, "WIB", false)}</small></span><span>${GL.angka(p, p < 10 ? 1 : 0)}%</span></button></li>`;
@@ -745,7 +751,7 @@ class GempaApp {
       if (top.includes(e)) titik.push([e, kum]);
     }
     path += `H${x(t1)}`;
-    svg += `<path d="${path}" fill="none" stroke="#e8ecef" stroke-width="1.6"/>`;
+    svg += `<path d="${path}V${y(0)}Z" fill="#79c0ff" opacity=".13"/><path d="${path}" fill="none" stroke="#e8ecef" stroke-width="1.6"/>`;
     svg += titik.map(([e, v]) => this.titikHTML(e, x(e.t), y(v), 4.5)).join("");
     svg += [t0, (t0 + t1) / 2, t1].map((v) => `<text class="ax" x="${x(v)}" y="${h - 6}" text-anchor="middle">${fmtTanggal(v)}</text>`).join("");
     el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Energi kumulatif">${svg}</svg>`;
