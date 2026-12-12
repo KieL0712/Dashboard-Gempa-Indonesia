@@ -22,6 +22,21 @@ Peta ini mengambil catatan gempa BMKG dan USGS setiap lima menit. Pilih gempa un
 
 ![Tampilan dashboard](docs/screenshot.png)
 
+<!-- detail -->
+### Seberapa luas area pencarian?
+
+Radius bertambah dari 40,0 km pada M 5 menjadi 70,7 km pada M 7. Karena luas bertambah mengikuti kuadrat radius, area pencarian menjadi lebih dari tiga kali lipat.
+
+![Luas pencarian relatif ke M 5](insights/detail.svg)
+
+Ukuran lingkaran mengikuti radius pencarian di dasbor. Saya menghitung luas dengan πr² pada pendekatan bidang datar. Lingkaran ini menunjukkan aturan seleksi kejadian dan tidak memetakan potensi kerusakan.
+
+[Data grafik](insights/detail.csv) · [Skrip Python](insights/detail.py) · [Buka visualisasi](https://kiel0712.github.io/gempa.html?lang=id#detail-study)
+
+Jalankan `python insights/detail.py` dari akar repositori untuk menghasilkan kembali tabel ini dari data yang disertakan.
+
+<!-- /detail -->
+
 ## Yang bisa dilakukan
 
 **Peta**
